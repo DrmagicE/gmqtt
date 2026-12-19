@@ -309,6 +309,7 @@ func (client *client) writeLoop() {
 	for {
 		select {
 		case <-client.close:
+			_ = client.rwc.Close()
 			return
 		case packet := <-client.out:
 			switch p := packet.(type) {
@@ -1340,6 +1341,7 @@ func (client *client) readHandle() {
 
 		default:
 			err = codes.ErrProtocol
+			return
 		}
 		if codeErr != nil {
 			err = codeErr
